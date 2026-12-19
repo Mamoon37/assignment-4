@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quick Bite Restaurant - Order Online</title>
+<meta name="claude:search" content="Quick Bite Restaurant ordering page with a dark diner look and yellow accents. Enter customer details, pick one option in each of six food categories as cards, change the number of meals with plus and minus buttons, watch a live subtotal in a side panel and review a receipt-style pop-up with discount and delivery. A university web assignment, like a fast food order kiosk.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="logo">QUICK <b>BITE</b></div><div class="steps"><span class="on">1 Details</span><span>2 Menu</span><span>3 Review</span></div></div>
+
+<section class="hero" id="heroView">
+  <div><h1>Hungry? Build your <em>perfect meal</em> in a minute.</h1><p>Tell us who you are, pick your favourites from six categories and get an instant bill with automatic discounts.</p></div>
+  <div class="form">
+    <h2>Customer Information</h2>
+    <label class="l" for="name">Customer Name</label><input type="text" id="name" placeholder="Ahmed Ali" autocomplete="name"><div class="err" id="e-name"></div>
+    <label class="l" for="phone">Contact Number</label><input type="text" id="phone" placeholder="0300-1234567" inputmode="tel" autocomplete="tel"><div class="err" id="e-phone"></div>
+    <label class="l" for="type">Order Type</label>
+    <select id="type"><option value="">Select order type</option><option>Dine-in</option><option>Takeaway</option><option>Home Delivery</option></select><div class="err" id="e-type"></div>
+    <button class="btn wide" id="startBtn" type="button">START ORDER</button>
+  </div>
+</section>
+
+<section class="shop hidden" id="shopView">
+  <div class="cats" id="cats"></div>
+  <aside class="side">
+    <h3>Your Order</h3>
+    <div class="who" id="who"></div>
+    <ul id="chosen"></ul>
+    <label class="l" for="qty" style="margin-top:0">Number of Meals (1-10)</label>
+    <div class="stepper"><button type="button" id="minus" aria-label="Fewer meals">&minus;</button><input type="number" id="qty" min="1" max="10" step="1" value="1"><button type="button" id="plus" aria-label="More meals">+</button></div>
+    <div class="err" id="e-qty"></div>
+    <div class="live"><span>Live Subtotal</span><b id="live">Rs. 0</b></div>
+    <div class="alert hidden" id="alert" role="alert"></div>
+    <div class="row"><button class="btn" id="placeBtn" type="button">PLACE ORDER</button><button class="btn ghost" id="resetBtn" type="button">RESET</button></div>
+  </aside>
+</section>
+
+<div class="ov hidden" id="ov">
+  <div class="receipt" role="dialog" aria-modal="true" aria-labelledby="rt">
+    <button class="x" id="closeBtn" type="button" aria-label="Close">&times;</button>
+    <h2 id="rt">ORDER SUMMARY</h2><div class="sub">QUICK BITE RESTAURANT</div>
+    <div class="meta"><div><span>Customer:</span> <b id="rName"></b></div><div><span>Contact:</span> <b id="rPhone"></b></div><div><span>Order Type:</span> <b id="rType"></b></div><div><span>Meals:</span> <b id="rMeals"></b></div></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Category</th><th>Selected Item</th><th class="r">Unit Price</th><th class="r">Total Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tot"><div><span>Subtotal</span><span id="rSub"></span></div><div><span id="rDL">Discount</span><span id="rDisc"></span></div><div><span>Delivery Charges</span><span id="rDel"></span></div><div class="fin"><span>Final Payable Amount</span><span id="rTotal"></span></div></div>
+    <div class="done hidden" id="done" role="status"></div>
+    <div class="row"><button class="btn ghost" id="modifyBtn" type="button">MODIFY ORDER</button><button class="btn green" id="confirmBtn" type="button">CONFIRM ORDER</button></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
